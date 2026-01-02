@@ -1,11 +1,11 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 
 interface StickyBottomMenuProps {
   visible: boolean;
 }
 
-export const StickyBottomMenu: React.FC<StickyBottomMenuProps> = ({ visible }) => {
+export const StickyBottomMenu: React.FC<StickyBottomMenuProps> = React.memo(({ visible }) => {
   const [activeTab, setActiveTab] = useState('home');
 
   useEffect(() => {
@@ -23,11 +23,11 @@ export const StickyBottomMenu: React.FC<StickyBottomMenuProps> = ({ visible }) =
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollTo = (id: string) => {
+  const scrollTo = useCallback((id: string) => {
     const el = document.getElementById(id);
     if (el) {
       window.scrollTo({
@@ -35,7 +35,7 @@ export const StickyBottomMenu: React.FC<StickyBottomMenuProps> = ({ visible }) =
         behavior: 'smooth'
       });
     }
-  };
+  }, []);
 
   return (
     <div className={`pill-nav-container ${visible ? 'visible' : ''}`}>
@@ -63,4 +63,4 @@ export const StickyBottomMenu: React.FC<StickyBottomMenuProps> = ({ visible }) =
       </nav>
     </div>
   );
-};
+});

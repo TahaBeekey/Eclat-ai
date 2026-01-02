@@ -6,7 +6,7 @@ interface NavbarProps {
   visible: boolean;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ scrolled, visible }) => {
+export const Navbar: React.FC<NavbarProps> = React.memo(({ scrolled, visible }) => {
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ease-[cubic-bezier(0.16, 1, 0.3, 1)] 
       ${visible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'}
@@ -39,4 +39,4 @@ export const Navbar: React.FC<NavbarProps> = ({ scrolled, visible }) => {
       </div>
     </nav>
   );
-};
+});

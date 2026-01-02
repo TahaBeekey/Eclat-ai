@@ -29,17 +29,26 @@ const App: React.FC = () => {
   const heroRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    let ticking = false;
+    
     const handleScroll = () => {
-      const scrollY = window.scrollY;
-      
-      // État pour le style "glass" initial (après 20px)
-      setScrolled(scrollY > 20);
-      
-      // Masquer la navbar supérieure après 400px de scroll
-      setNavbarVisible(scrollY < 400);
-      
-      // Afficher le menu "pill" en bas après 600px
-      setShowBottomMenu(scrollY > 600);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrollY = window.scrollY;
+          
+          // État pour le style "glass" initial (après 20px)
+          setScrolled(scrollY > 20);
+          
+          // Masquer la navbar supérieure après 400px de scroll
+          setNavbarVisible(scrollY < 400);
+          
+          // Afficher le menu "pill" en bas après 600px
+          setShowBottomMenu(scrollY > 600);
+          
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
 
     const reveal = () => {
@@ -54,8 +63,8 @@ const App: React.FC = () => {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
-    window.addEventListener('scroll', reveal);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('scroll', reveal, { passive: true });
     
     setTimeout(reveal, 100);
 
